@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace todos (spike)",
+    "description": "A todo panel in the right Sidebar that keeps the turn a note came from and jumps back to it."
+  }
+}
