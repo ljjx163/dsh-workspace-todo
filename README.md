@@ -86,25 +86,28 @@ dsh plugin --profile desktop add "D:\path\to\dsh-workspace-todo-spike"
 
 注意这是 **link 安装**：目录位置不能挪，挪了要重装。
 
-**B. 传 GitHub 私有仓库（推荐，方便更新）**
+**B. GitHub 私有仓库（当前已启用）**
+
+仓库：<https://github.com/ljjx163/dsh-workspace-todo-spike>（私有，仅此插件使用）
+
+本目录**已经是这个仓库的工作副本**，所以日常更新不需要再拷到别处：
 
 ```powershell
-git init
-git add .
-git commit -m "workspace todo plugin"
-git remote add origin https://github.com/<你的账号>/dsh-workspace-todo-spike.git
-git push -u origin main
+cd "D:\Obsidian-Vault\DSH构建\插件\dsh-workspace-todo-spike"
+git add -A
+git commit -m "说明这次改了什么"
+git push
 ```
 
 第二台机器：
 
 ```powershell
-dsh plugin --profile desktop add https://github.com/<你的账号>/dsh-workspace-todo-spike.git
+dsh plugin --profile desktop add https://github.com/ljjx163/dsh-workspace-todo-spike.git
 ```
 
 - 私有仓库需要那台机器上的 git 凭据（GitHub Desktop / `gh auth login` / 凭据管理器任一）；
 - 默认装默认分支；要钉版本就写 `...git#<commit-sha>`；
-- 以后更新：改完推上去，在第二台机器重跑同一条 `add` 命令。
+- 以后更新：推上去之后，在第二台机器重跑同一条 `add` 命令。
 - 本包没有构建步骤（纯 JS），所以装的时候不需要 toolchain，也不会弹 `allowBuilds`。
 
 **C. 发 npm（想让别人也能一条命令装时才需要）**
