@@ -10,7 +10,7 @@
  * Storage is browser localStorage: a spike stand-in for a Host storage domain.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-workspace-todo-spike',
+  id: 'dsh-workspace-todo',
   factory(require) {
     const React = require('react')
     const h = React.createElement

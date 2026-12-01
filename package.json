@@ -1,9 +1,16 @@
 {
-  "name": "dsh-workspace-todo-spike",
+  "name": "dsh-workspace-todo",
   "version": "0.1.0",
-  "private": true,
+  "description": "Workspace todos in the right Sidebar: every item remembers the conversation turn it came from, and jumps back to it.",
   "type": "module",
-  "description": "Spike: a workspace todo panel in the right Sidebar, anchored to conversation turns.",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "todo",
+    "sidebar",
+    "待办"
+  ],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -15,9 +22,16 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
+    "docs",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "index.json"
   ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "工作区待办",
+    "en": "Workspace todos"
+  },
+  "description": {
+    "zh": "右侧栏待办面板：每条待办记住来自第几轮对话，点一下跳回那一轮。",
+    "en": "Todos in the right Sidebar, each remembering the conversation turn it came from."
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "zh": "界面增强",
+          "en": "UI"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-workspace-todo",
+      "title": {
+        "zh": "工作区待办",
+        "en": "Workspace todos"
+      },
+      "description": {
+        "zh": "把对话里「需要人来做」的事存成待办，每条记住来自第几轮，点一下跳回那一轮。面板在右侧栏，输入框下方常驻未结案条数，划一段话即可记成待办，也可以手动挂本地文件路径。",
+        "en": "Keeps the things only you can do as todos that remember their conversation turn and jump back to it. The panel lives in the right Sidebar, a count stays under the composer, a selection becomes a todo, and local file paths attach by hand."
+      },
+      "author": "ljjx163",
+      "homepage": "https://github.com/ljjx163/dsh-workspace-todo",
+      "repository": {
+        "url": "https://github.com/ljjx163/dsh-workspace-todo"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "todo",
+          "待办",
+          "sidebar",
+          "turn",
+          "轮次",
+          "workspace"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796110900,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ljjx163/dsh-workspace-todo",
+            "commit": "0000000000000000000000000000000000000000"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}

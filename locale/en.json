@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Workspace todos (spike)",
-    "description": "A todo panel in the right Sidebar that keeps the turn a note came from and jumps back to it."
+    "title": "Workspace todos",
+    "description": "Keeps the things only you can do as todos, each one remembering the conversation turn it came from. The panel lives in the right Sidebar, a count stays under the composer, a text selection becomes a todo in one click, and local file paths attach by hand.",
+    "detail": "docs/DETAIL.md"
   }
 }
