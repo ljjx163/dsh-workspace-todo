@@ -54,7 +54,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/ljjx163/dsh-workspace-todo",
-            "commit": "7df64c7bd3325f300f50a92a5549f74309e9f0a0"
+            "commit": "0fd2a5b222afbbb65ac03be2a042e2e7fc782906"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0-0"
