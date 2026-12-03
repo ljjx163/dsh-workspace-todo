@@ -77,15 +77,6 @@ window.__ModuleLoader__.load({
     const noopSelector = () => undefined
     const noopProjection = () => undefined
 
-    function cwdOf(state, sessionId) {
-      if (state === undefined || state === null) return undefined
-      const byId = state.byId
-      if (byId === undefined || byId === null) return undefined
-      const row = byId[sessionId]
-      if (row === undefined || row === null) return undefined
-      return row.cwd
-    }
-
     function turnCount(outline) {
       if (!Array.isArray(outline)) return 0
       let count = 0
@@ -212,6 +203,17 @@ window.__ModuleLoader__.load({
       return flat.length <= limit ? flat : flat.slice(0, limit - 1) + '…'
     }
 
+    /** `12-01 14:30`, with the year only when it is not the current one. */
+    function formatWhen(value) {
+      if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) return ''
+      const at = new Date(value)
+      const pad = number => (number < 10 ? '0' + number : String(number))
+      const month = pad(at.getMonth() + 1) + '-' + pad(at.getDate())
+      const clock = pad(at.getHours()) + ':' + pad(at.getMinutes())
+      const year = at.getFullYear() === new Date().getFullYear() ? '' : at.getFullYear() + '-'
+      return year + month + ' ' + clock
+    }
+
     /* ------------------------------------------------------------- styling */
 
     const STYLES = [
@@ -259,7 +261,9 @@ window.__ModuleLoader__.load({
       const sessionId = props.sessionId
       const useProjection = typeof props.useProjection === 'function' ? props.useProjection : noopProjection
       const useSessions = typeof props.useSessions === 'function' ? props.useSessions : noopSelector
-      const cwd = useSessions(state => cwdOf(state, sessionId))
+      const list = useSessions(state => (state === undefined || state === null ? undefined : state.byId))
+      const row = list === undefined || list[sessionId] === undefined ? undefined : list[sessionId]
+      const cwd = row === undefined ? undefined : row.cwd
       const outline = useProjection('turnOutline')
       const todos = useTodos()
       const workspace = normalizePath(cwd)
@@ -267,7 +271,7 @@ window.__ModuleLoader__.load({
         () => todos.filter(item => normalizePath(item.cwd) === workspace),
         [todos, workspace],
       )
-      return { sessionId, cwd, outline, todos, mine, workspace }
+      return { sessionId, cwd, list, outline, todos, mine, workspace }
     }
 
     function TodoTitle(props) {
@@ -599,7 +603,20 @@ window.__ModuleLoader__.load({
         return ord !== undefined && ord.total > 1 ? base + ' #' + ord.ordinal : base
       }
 
-      const visible = view === 'open' ? open : (view === 'done' ? done : open.concat(done))
+      /** Which conversation the item came from: its durable title, else a short id. */
+      const sessionLabel = item => {
+        const row = state.list === undefined ? undefined : state.list[item.sessionId]
+        const title = row === undefined || row === null ? undefined : row.title
+        if (typeof title === 'string' && title !== '') return title
+        return '会话 ' + String(item.sessionId).slice(0, 6)
+      }
+
+      // Newest first. The stored array is creation order, which is why an
+      // explicit sort is needed rather than relying on insertion order.
+      const byNewest = (left, right) => (right.createdAt || 0) - (left.createdAt || 0)
+      const visible = (view === 'open' ? open : (view === 'done' ? done : open.concat(done)))
+        .slice()
+        .sort(byNewest)
 
       const header = h('div', { className: 'dshTodoSpike-head' },
         h('div', { className: 'dshTodoSpike-headRow' },
@@ -654,8 +671,10 @@ window.__ModuleLoader__.load({
       h('span', { className: 'dshTodoSpike-turn' }, turnLabel(item)),
       h('div', { className: 'dshTodoSpike-body' },
         h('span', { className: 'dshTodoSpike-text' }, item.title),
-        h('span', { className: 'dshTodoSpike-meta' },
-          item.status === 'open' ? '未结案' : '已结案'),
+        h('span', {
+          className: 'dshTodoSpike-meta',
+          title: sessionLabel(item) + (formatWhen(item.createdAt) === '' ? '' : ' · ' + formatWhen(item.createdAt)),
+        }, [sessionLabel(item), formatWhen(item.createdAt)].filter(part => part !== '').join(' · ')),
         attachmentBlock(item),
       ),
       h('div', { className: 'dshTodoSpike-actions' },
